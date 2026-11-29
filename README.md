@@ -9,12 +9,12 @@ and that should be it \
 
 install:
 - Dependencies: nodejs, npm, ngrok (with ngrok set up)
-`bash
+```bash
 git clone https://github.com/mrrobotlarper67/chatapp.git && cd chatapp
 npm install # only run this once
 ADMIN_PASSWORD=yourpassword npm start # replace yourpassword with your admin password choose any
 
 # in new terminal run
 ngrok http 3000 --url yourngrokwebsite
-`
+```
 
