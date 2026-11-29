@@ -1,5 +1,5 @@
 # chatapp
-this is a chat app that i vibecoded using deepseek and claude. this is all free and open source software do whatever you please
+this is a chat app that i vibecoded using deepseek and claude. this is all free and open source software do whatever you please \
 meant to be anonymous but again do anything
 ## features
 - messaging (one public room, dms for online users, private rooms)
