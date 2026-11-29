@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Room</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="brand">Open Room</div>
+    <nav id="tabs" aria-label="Conversations"></nav>
+    <button class="newroom" id="newRoomBtn" type="button">＋ New room</button>
+    <div class="sec">Online <span id="count"></span></div>
+    <ul id="userlist"></ul>
+    <button class="me" id="meBtn" type="button" aria-label="Your profile">
+      <span class="avwrap" id="meAv"></span>
+      <span class="mename" id="meName">…</span>
+      <span class="medit">Profile</span>
+    </button>
+  </aside>
+
+  <main class="chat">
+    <header>
+      <button class="icon" id="menuBtn" type="button" aria-label="Show conversations">☰</button>
+      <h1 id="title">Open Room</h1>
+      <span class="status" id="status"></span>
+      <span id="roomActions" hidden>
+        <button class="icon" id="roomAddBtn" type="button" aria-label="Add people to this room">＋</button>
+        <button class="icon" id="roomInfoBtn" type="button" aria-label="Room info">ⓘ</button>
+      </span>
+    </header>
+    <div id="banner" hidden></div>
+    <div id="logs"></div>
+    <div id="notice" role="status"></div>
+    <div class="bar" id="ctx" hidden>
+      <span id="ctxText"></span>
+      <button type="button" class="icon" id="ctxCancel" aria-label="Cancel">✕</button>
+    </div>
+    <div class="bar" id="chip" hidden>
+      <span id="chipText"></span>
+      <button type="button" class="icon" id="chipCancel" aria-label="Remove attachment">✕</button>
+    </div>
+    <div class="acwrap"><div id="ac" role="listbox" hidden></div></div>
+    <form id="composer" autocomplete="off">
+      <button type="button" class="icon" id="attach" aria-label="Attach a file">＋</button>
+      <input type="file" id="file" hidden>
+      <textarea id="text" rows="1" maxlength="2000" placeholder="Write a message" aria-label="Message"></textarea>
+      <button type="submit" id="send" disabled>Send</button>
+    </form>
+  </main>
+</div>
+
+<div id="picker" hidden></div>
+
+<dialog id="profile">
+  <h2>Profile</h2>
+  <label>Name
+    <span class="row"><input id="pName" maxlength="20" autocomplete="off"><button type="button" id="pSave">Save</button></span>
+  </label>
+  <div class="field">
+    <span>Picture (optional)</span>
+    <span class="row">
+      <span class="avwrap big" id="pAv"></span>
+      <button type="button" id="pPick">Choose picture</button>
+      <button type="button" id="pRemove" class="ghost">Remove</button>
+      <input type="file" id="pFile" accept="image/*" hidden>
+    </span>
+  </div>
+  <div class="field" id="adminLogin">
+    <span>Admin</span>
+    <span class="row"><input id="pPass" type="password" placeholder="Admin password" autocomplete="off"><button type="button" id="pLogin">Log in</button></span>
+  </div>
+  <div class="field" id="adminOpen" hidden>
+    <span>Admin</span>
+    <span class="row"><button type="button" id="pOpenAdmin">Open admin panel</button></span>
+  </div>
+  <p class="hint" id="pMsg"></p>
+  <div class="actions"><button type="button" class="ghost" data-close>Close</button></div>
+</dialog>
+
+<dialog id="fwd">
+  <h2>Forward to</h2>
+  <ul id="fwdList" class="pick"></ul>
+  <div class="actions"><button type="button" class="ghost" data-close>Cancel</button></div>
+</dialog>
+
+<dialog id="adminDlg" class="wide">
+  <h2>Admin panel</h2>
+  <section>
+    <h3>Online now</h3>
+    <div class="scroll"><table id="aUsers"></table></div>
+  </section>
+  <section>
+    <h3>Blocked IPs</h3>
+    <div class="scroll"><table id="aBans"></table></div>
+    <span class="row">
+      <input id="aBanIp" placeholder="IP address">
+      <input id="aBanMin" type="number" min="0" placeholder="Minutes (0 = forever)">
+      <button type="button" id="aBanBtn">Block</button>
+    </span>
+  </section>
+  <section>
+    <h3>Controls</h3>
+    <span class="row"><label class="inline">Slow mode (seconds between messages)</label>
+      <input id="aSlow" type="number" min="0" max="300" value="0"><button type="button" id="aSlowBtn">Set</button></span>
+    <span class="row"><input id="aAnn" maxlength="300" placeholder="Announcement to everyone"><button type="button" id="aAnnBtn">Send</button></span>
+    <span class="row"><button type="button" id="aClear" class="danger">Delete all messages in the room</button></span>
+  </section>
+  <div class="actions"><button type="button" class="ghost" data-close>Close</button></div>
+</dialog>
+
+<dialog id="roomDlg">
+  <h2 id="roomDlgTitle">New private room</h2>
+  <label id="roomNameWrap">Room name
+    <input id="roomName" maxlength="40" autocomplete="off" placeholder="e.g. Study group">
+  </label>
+  <div class="field">
+    <span>Invite online people</span>
+    <ul id="roomMembers" class="pick"></ul>
+  </div>
+  <p class="hint" id="roomMsg"></p>
+  <div class="actions">
+    <button type="button" class="ghost" data-close>Cancel</button>
+    <button type="button" id="roomSubmit">Create</button>
+  </div>
+</dialog>
+
+<dialog id="roomInfoDlg">
+  <h2 id="roomInfoTitle">Room</h2>
+  <ul id="roomInfoMembers"></ul>
+  <div class="actions">
+    <button type="button" class="danger" id="roomDeleteBtn" hidden>Delete room</button>
+    <button type="button" class="danger" id="roomLeaveBtn">Leave room</button>
+    <button type="button" class="ghost" data-close>Close</button>
+  </div>
+</dialog>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
